@@ -17,15 +17,20 @@ export default function Contact() {
     setIsSending(true);
 
     try {
-      // 1. Send via Formspree API endpoint to ishvarawchar175@gmail.com
-      await fetch("https://formspree.io/f/ishvarawchar175@gmail.com", {
+      // 1. Send via FormSubmit API endpoint to ishvarawchar175@gmail.com
+      await fetch("https://formsubmit.co/ajax/ishvarawchar175@gmail.com", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+        },
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
           message: formData.message,
-          to: "ishvarawchar175@gmail.com",
+          _subject: `New Portfolio Message from ${formData.name}`,
+          _template: "table",
+          _captcha: "false",
         }),
       }).catch(() => {});
 
