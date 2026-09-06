@@ -120,13 +120,13 @@ export default function Projects() {
                   ))}
                 </div>
 
-                <div className="flex items-center gap-3 pt-1">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1">
                   {project.liveUrl && (
                     <a
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 py-2 rounded-xl font-semibold text-xs text-white bg-red-600 hover:bg-red-500 text-center flex items-center justify-center gap-1.5 shadow-md shadow-red-600/30"
+                      className="flex-1 py-2.5 rounded-xl font-semibold text-xs text-white bg-red-600 hover:bg-red-500 text-center flex items-center justify-center gap-1.5 shadow-md shadow-red-600/30 min-h-[42px] active:scale-95 transition-all"
                     >
                       Live Demo <ExternalLink className="w-3.5 h-3.5" />
                     </a>
@@ -136,10 +136,10 @@ export default function Projects() {
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2 rounded-xl text-slate-300 glass-card hover:text-white border border-red-900/30 flex items-center justify-center"
+                      className="py-2.5 px-4 rounded-xl text-slate-300 glass-card hover:text-white border border-red-900/30 flex items-center justify-center gap-1.5 text-xs min-h-[42px] active:scale-95 transition-all"
                       aria-label="View Code on GitHub"
                     >
-                      <Github className="w-4 h-4" />
+                      <Github className="w-4 h-4 text-red-500" /> GitHub Repo
                     </a>
                   )}
                 </div>

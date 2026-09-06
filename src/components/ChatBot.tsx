@@ -132,20 +132,20 @@ export default function ChatBot({ isOpen, setIsOpen }: ChatBotProps) {
 
       {/* Floating Chatbot Modal Window */}
       {isOpen && (
-        <div className="w-[92vw] sm:w-[400px] h-[520px] max-h-[82vh] rounded-3xl bg-[#08070e] border border-red-600/40 shadow-2xl shadow-red-600/25 flex flex-col overflow-hidden animate-in slide-in-from-bottom-5 duration-300">
+        <div className="w-[calc(100vw-24px)] max-w-[400px] h-[520px] max-h-[82vh] rounded-3xl bg-[#08070e] border border-red-600/40 shadow-2xl shadow-red-600/25 flex flex-col overflow-hidden animate-in slide-in-from-bottom-5 duration-300">
           
           {/* Modal Header */}
-          <div className="p-4 bg-gradient-to-r from-red-600 to-rose-600 text-white flex items-center justify-between shadow-md">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-slate-950 border border-red-400 p-0.5 overflow-hidden flex items-center justify-center">
+          <div className="p-3.5 sm:p-4 bg-gradient-to-r from-red-600 to-rose-600 text-white flex items-center justify-between shadow-md shrink-0">
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-950 border border-red-400 p-0.5 overflow-hidden flex items-center justify-center shrink-0">
                 <img src="/ishvar_photo.jpg" alt="Ishvar AI" className="w-full h-full object-cover rounded-full" />
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
-                  <h3 className="text-sm font-bold leading-none">Ishvar AI Assistant</h3>
+                  <h3 className="text-xs sm:text-sm font-bold leading-none">Ishvar AI Assistant</h3>
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 </div>
-                <span className="text-[10px] text-red-100 font-mono">Powered by Portfolio Intelligence</span>
+                <span className="text-[9px] sm:text-[10px] text-red-100 font-mono">Portfolio Intelligence</span>
               </div>
             </div>
 
@@ -168,14 +168,14 @@ export default function ChatBot({ isOpen, setIsOpen }: ChatBotProps) {
           </div>
 
           {/* Messages Body Container */}
-          <div className="flex-1 p-4 overflow-y-auto space-y-4 bg-[#08070e] scrollbar-thin">
+          <div className="flex-1 p-3.5 sm:p-4 overflow-y-auto space-y-4 bg-[#08070e] scrollbar-thin">
             {messages.map((msg) => (
               <div
                 key={msg.id}
                 className={`flex flex-col ${msg.sender === "user" ? "items-end" : "items-start"}`}
               >
                 <div
-                  className={`max-w-[88%] p-3.5 rounded-2xl ${
+                  className={`max-w-[90%] sm:max-w-[88%] p-3 sm:p-3.5 rounded-2xl ${
                     msg.sender === "user"
                       ? "bg-red-600 text-white rounded-br-none shadow-md shadow-red-600/20"
                       : "bg-[#120f20] text-slate-200 border border-red-900/40 rounded-bl-none shadow-sm"
@@ -189,7 +189,7 @@ export default function ChatBot({ isOpen, setIsOpen }: ChatBotProps) {
                       href={msg.actionLink.url}
                       target={msg.actionLink.isExternal ? "_blank" : "_self"}
                       rel="noopener noreferrer"
-                      className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-semibold shadow transition-all"
+                      className="mt-3 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-semibold shadow transition-all min-h-[38px]"
                     >
                       <span>{msg.actionLink.label}</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -203,12 +203,12 @@ export default function ChatBot({ isOpen, setIsOpen }: ChatBotProps) {
 
                 {/* Quick Suggestion Prompts */}
                 {msg.sender === "bot" && msg.quickPrompts && (
-                  <div className="flex flex-wrap gap-1.5 mt-2.5 max-w-[92%]">
+                  <div className="flex flex-wrap gap-1.5 mt-2.5 max-w-[95%]">
                     {msg.quickPrompts.map((prompt, pIdx) => (
                       <button
                         key={pIdx}
                         onClick={() => handleSendMessage(prompt)}
-                        className="text-[11px] px-2.5 py-1 rounded-full bg-[#120f20] text-slate-300 hover:text-white border border-red-900/40 hover:border-red-500/50 transition-all font-mono text-left"
+                        className="text-[10px] sm:text-[11px] px-2.5 py-1.5 rounded-full bg-[#120f20] text-slate-300 hover:text-white border border-red-900/40 hover:border-red-500/50 transition-all font-mono text-left active:scale-95"
                       >
                         ⚡ {prompt}
                       </button>
@@ -236,20 +236,20 @@ export default function ChatBot({ isOpen, setIsOpen }: ChatBotProps) {
               e.preventDefault();
               handleSendMessage();
             }}
-            className="p-3 bg-[#0c0914] border-t border-red-900/40 flex items-center gap-2"
+            className="p-2.5 sm:p-3 bg-[#0c0914] border-t border-red-900/40 flex items-center gap-2 shrink-0"
           >
             <input
               ref={inputRef}
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about Projects, Experience, Resume..."
-              className="flex-1 px-3.5 py-2.5 rounded-xl bg-[#08070e] border border-red-900/40 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-red-500 font-sans"
+              placeholder="Ask about Projects, Resume..."
+              className="flex-1 px-3.5 py-2.5 rounded-xl bg-[#08070e] border border-red-900/40 text-white placeholder-slate-500 text-base sm:text-xs focus:outline-none focus:border-red-500 font-sans min-h-[42px]"
             />
             <button
               type="submit"
               disabled={!input.trim() || isTyping}
-              className="p-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white disabled:opacity-40 transition-all shadow shadow-red-600/30"
+              className="p-2.5 sm:p-3 rounded-xl bg-red-600 hover:bg-red-500 text-white disabled:opacity-40 transition-all shadow shadow-red-600/30 min-h-[42px] min-w-[42px] flex items-center justify-center"
               aria-label="Send message"
             >
               <Send className="w-4 h-4" />

@@ -23,18 +23,18 @@ export default function About() {
           </p>
         </div>
 
-        {/* Stats Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
+        {/* Stats Grid - Mobile 2x2 Layout */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-16">
           {PORTFOLIO_DATA.stats.map((stat, idx) => (
-            <div key={idx} className="bg-[#0b0812]/90 hover:bg-[#120c1d]/90 transition-all duration-300 p-6 rounded-2xl text-center border border-red-900/30 hover:border-red-500/50 shadow-lg shadow-black/60 group">
-              <span className="text-3xl sm:text-4xl font-extrabold text-red-500 font-mono block mb-2 tracking-tight group-hover:scale-105 transition-transform duration-300 drop-shadow-[0_0_12px_rgba(239,68,68,0.3)]">
+            <div key={idx} className="bg-[#0b0812]/90 hover:bg-[#120c1d]/90 transition-all duration-300 p-4 sm:p-6 rounded-2xl text-center border border-red-900/30 hover:border-red-500/50 shadow-lg shadow-black/60 group">
+              <span className="text-2xl sm:text-4xl font-extrabold text-red-500 font-mono block mb-1 tracking-tight group-hover:scale-105 transition-transform duration-300 drop-shadow-[0_0_12px_rgba(239,68,68,0.3)]">
                 {stat.value}
               </span>
-              <span className="text-xs text-slate-300 font-bold uppercase tracking-wider block mb-1">
+              <span className="text-[10px] sm:text-xs text-slate-300 font-bold uppercase tracking-wider block mb-1">
                 {stat.label}
               </span>
               {stat.detail && (
-                <span className="text-[10px] text-slate-500 font-mono block truncate">
+                <span className="text-[9px] sm:text-[10px] text-slate-500 font-mono block truncate">
                   {stat.detail}
                 </span>
               )}

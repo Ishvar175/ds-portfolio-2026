@@ -154,8 +154,10 @@ export default function TechWheel() {
   useEffect(() => {
     const handleResize = () => {
       if (typeof window !== "undefined") {
-        if (window.innerWidth < 450) {
-          setRadius(120);
+        if (window.innerWidth < 380) {
+          setRadius(90);
+        } else if (window.innerWidth < 480) {
+          setRadius(110);
         } else if (window.innerWidth < 640) {
           setRadius(140);
         } else {
@@ -183,39 +185,39 @@ export default function TechWheel() {
   const getTechIcon = (type: string) => {
     switch (type) {
       case "terminal":
-        return <Terminal className="w-3.5 h-3.5 text-red-500" />;
+        return <Terminal className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-red-500 shrink-0" />;
       case "brain":
-        return <Brain className="w-3.5 h-3.5 text-red-400" />;
+        return <Brain className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-red-400 shrink-0" />;
       case "cpu":
-        return <Cpu className="w-3.5 h-3.5 text-rose-400" />;
+        return <Cpu className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-rose-400 shrink-0" />;
       case "database":
-        return <Database className="w-3.5 h-3.5 text-red-500" />;
+        return <Database className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-red-500 shrink-0" />;
       case "linechart":
-        return <LineChart className="w-3.5 h-3.5 text-rose-500" />;
+        return <LineChart className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-rose-500 shrink-0" />;
       case "layers":
-        return <Layers className="w-3.5 h-3.5 text-red-400" />;
+        return <Layers className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-red-400 shrink-0" />;
       case "server":
-        return <Server className="w-3.5 h-3.5 text-red-500" />;
+        return <Server className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-red-500 shrink-0" />;
       case "globe":
-        return <Globe className="w-3.5 h-3.5 text-rose-400" />;
+        return <Globe className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-rose-400 shrink-0" />;
       case "barchart":
-        return <BarChart3 className="w-3.5 h-3.5 text-red-500" />;
+        return <BarChart3 className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-red-500 shrink-0" />;
       case "activity":
-        return <Activity className="w-3.5 h-3.5 text-rose-400" />;
+        return <Activity className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-rose-400 shrink-0" />;
       case "sparkles":
-        return <Sparkles className="w-3.5 h-3.5 text-red-400" />;
+        return <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-red-400 shrink-0" />;
       default:
-        return <Code2 className="w-3.5 h-3.5 text-red-500" />;
+        return <Code2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-red-500 shrink-0" />;
     }
   };
 
   const total = DATA_SCIENCE_TECH_ITEMS.length;
 
   return (
-    <div className="w-full flex flex-col items-center justify-center relative min-h-[460px] sm:min-h-[520px]">
+    <div className="w-full flex flex-col items-center justify-center relative min-h-[380px] sm:min-h-[520px] overflow-hidden">
       
       {/* Red & Black Badge Header */}
-      <div className="z-20 mb-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0c0914] border border-red-900/40 text-xs font-mono shadow-md">
+      <div className="z-20 mb-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0c0914] border border-red-900/40 text-xs font-mono shadow-md">
         <span className="w-2 h-2 rounded-full bg-red-500 animate-ping" />
         <span className="text-red-400 font-bold">DS Orbit</span>
         <span className="text-slate-600">|</span>
@@ -223,7 +225,7 @@ export default function TechWheel() {
       </div>
 
       {/* Orbit Container */}
-      <div className="relative w-full max-w-[500px] h-[440px] flex items-center justify-center">
+      <div className="relative w-full max-w-[500px] h-[360px] sm:h-[440px] flex items-center justify-center">
         
         {/* Outer Red Dashed Orbit Ring */}
         <div
@@ -232,17 +234,17 @@ export default function TechWheel() {
         />
 
         {/* Inner Red Glow Ring */}
-        <div className="absolute w-44 h-44 rounded-full border border-red-900/50 pointer-events-none shadow-[inset_0_0_30px_rgba(239,68,68,0.1)]" />
+        <div className="absolute w-32 h-32 sm:w-44 sm:h-44 rounded-full border border-red-900/50 pointer-events-none shadow-[inset_0_0_30px_rgba(239,68,68,0.1)]" />
 
         {/* Center Core Badge */}
-        <div className="absolute z-10 w-36 h-36 rounded-full bg-[#08070e] border border-red-600/50 p-2 flex flex-col items-center justify-center text-center shadow-2xl shadow-red-600/30">
-          <div className="w-10 h-10 rounded-full bg-red-600 flex items-center justify-center text-white shadow-lg shadow-red-600/50 mb-1 relative">
-            <Sparkles className="w-5 h-5 fill-current" />
-            <span className="absolute top-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#08070e]" />
+        <div className="absolute z-10 w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-[#08070e] border border-red-600/50 p-1.5 sm:p-2 flex flex-col items-center justify-center text-center shadow-2xl shadow-red-600/30">
+          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-red-600 flex items-center justify-center text-white shadow-lg shadow-red-600/50 mb-0.5 sm:mb-1 relative">
+            <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
+            <span className="absolute top-0 right-0 w-2 h-2 rounded-full bg-emerald-400 border-2 border-[#08070e]" />
           </div>
-          <span className="text-[9px] text-red-400 font-mono font-bold tracking-widest uppercase">TECH STACK</span>
-          <h4 className="text-xs font-extrabold text-white leading-tight">Ishvar Awchar</h4>
-          <span className="text-[9px] text-slate-400 font-mono">Data Science Core</span>
+          <span className="text-[8px] sm:text-[9px] text-red-400 font-mono font-bold tracking-widest uppercase">TECH STACK</span>
+          <h4 className="text-[11px] sm:text-xs font-extrabold text-white leading-tight">Ishvar Awchar</h4>
+          <span className="text-[8px] sm:text-[9px] text-slate-400 font-mono hidden sm:inline">Data Science Core</span>
         </div>
 
         {/* Orbiting Skill Badges in Red & Black */}
@@ -258,7 +260,7 @@ export default function TechWheel() {
             <button
               key={item.id}
               onClick={() => setActiveTech(item)}
-              className={`absolute z-20 px-3 py-1.5 rounded-full text-xs font-semibold font-mono flex items-center gap-1.5 transition-transform duration-150 cursor-pointer shadow-md ${
+              className={`absolute z-20 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold font-mono flex items-center gap-1 sm:gap-1.5 transition-transform duration-150 cursor-pointer shadow-md ${
                 isSelected
                   ? "bg-red-600 text-white scale-110 shadow-red-600/50 ring-2 ring-red-400 border border-red-400"
                   : "bg-[#0c0914] text-slate-200 hover:text-white border border-red-900/40 hover:border-red-500/60 hover:scale-105"
@@ -268,7 +270,7 @@ export default function TechWheel() {
               }}
             >
               {getTechIcon(item.iconType)}
-              <span>{item.name}</span>
+              <span className="truncate max-w-[80px] sm:max-w-none">{item.name}</span>
             </button>
           );
         })}

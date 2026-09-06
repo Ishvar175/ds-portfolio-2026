@@ -143,14 +143,14 @@ export default function Contact() {
           </div>
 
           {/* Right Column: Interactive Direct Email Form */}
-          <div className="lg:col-span-7 glass-panel p-8 rounded-3xl border border-red-900/40 relative">
+          <div className="lg:col-span-7 glass-panel p-6 sm:p-8 rounded-3xl border border-red-900/40 relative">
             {submitted ? (
-              <div className="text-center py-12 space-y-4 animate-in fade-in duration-300">
-                <div className="w-16 h-16 mx-auto rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-                  <CheckCircle className="w-8 h-8" />
+              <div className="text-center py-8 sm:py-12 space-y-4 animate-in fade-in duration-300">
+                <div className="w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                  <CheckCircle className="w-7 h-7 sm:w-8 sm:h-8" />
                 </div>
-                <h3 className="text-2xl font-bold text-white">Message Delivered to Ishvar's Gmail!</h3>
-                <p className="text-slate-400 text-sm max-w-md mx-auto">
+                <h3 className="text-xl sm:text-2xl font-bold text-white">Message Delivered to Ishvar's Gmail!</h3>
+                <p className="text-slate-400 text-xs sm:text-sm max-w-md mx-auto">
                   Thank you, <strong className="text-white">{formData.name}</strong>! Your inquiry has been sent directly to <strong className="text-red-400 font-mono">ishvarawchar175@gmail.com</strong>. I will reply to {formData.email} shortly.
                 </p>
                 <button
@@ -158,7 +158,7 @@ export default function Contact() {
                     setSubmitted(false);
                     setFormData({ name: "", email: "", message: "" });
                   }}
-                  className="px-6 py-2.5 rounded-xl text-xs font-semibold text-white bg-[#0c0914] border border-red-900/40 hover:bg-red-900/30"
+                  className="px-6 py-3 rounded-xl text-xs font-semibold text-white bg-[#0c0914] border border-red-900/40 hover:bg-red-900/30 min-h-[44px]"
                 >
                   Send Another Message
                 </button>
@@ -166,7 +166,7 @@ export default function Contact() {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xl font-bold text-white">Send Direct Message to Ishvar</h3>
+                  <h3 className="text-lg sm:text-xl font-bold text-white">Send Direct Message to Ishvar</h3>
                   <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
                     ● Sends to Gmail
                   </span>
@@ -180,7 +180,7 @@ export default function Contact() {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="Enter your name"
-                    className="w-full px-4 py-3 rounded-xl bg-[#0c0914] border border-red-900/40 text-white placeholder-slate-600 focus:outline-none focus:border-red-500 text-sm"
+                    className="w-full px-4 py-3.5 rounded-xl bg-[#0c0914] border border-red-900/40 text-white placeholder-slate-600 focus:outline-none focus:border-red-500 text-base sm:text-sm min-h-[44px]"
                   />
                 </div>
 
@@ -192,7 +192,7 @@ export default function Contact() {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="name@example.com"
-                    className="w-full px-4 py-3 rounded-xl bg-[#0c0914] border border-red-900/40 text-white placeholder-slate-600 focus:outline-none focus:border-red-500 text-sm"
+                    className="w-full px-4 py-3.5 rounded-xl bg-[#0c0914] border border-red-900/40 text-white placeholder-slate-600 focus:outline-none focus:border-red-500 text-base sm:text-sm min-h-[44px]"
                   />
                 </div>
 
@@ -204,14 +204,14 @@ export default function Contact() {
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Hi Ishvar, I would like to discuss a Data Science role / project..."
-                    className="w-full px-4 py-3 rounded-xl bg-[#0c0914] border border-red-900/40 text-white placeholder-slate-600 focus:outline-none focus:border-red-500 text-sm resize-none"
+                    className="w-full px-4 py-3.5 rounded-xl bg-[#0c0914] border border-red-900/40 text-white placeholder-slate-600 focus:outline-none focus:border-red-500 text-base sm:text-sm resize-none"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={isSending}
-                  className="w-full py-3.5 rounded-xl font-semibold text-white bg-red-600 hover:bg-red-500 shadow-lg shadow-red-600/30 flex items-center justify-center gap-2 text-sm transition-all hover:scale-[1.01] disabled:opacity-50"
+                  className="w-full py-4 rounded-xl font-semibold text-white bg-red-600 hover:bg-red-500 shadow-lg shadow-red-600/30 flex items-center justify-center gap-2 text-sm transition-all hover:scale-[1.01] active:scale-95 disabled:opacity-50 min-h-[44px]"
                 >
                   {isSending ? "Delivering Message..." : "Send Message to Gmail"} <Send className="w-4 h-4" />
                 </button>
