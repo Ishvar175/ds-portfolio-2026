@@ -154,26 +154,48 @@ export default function Contact() {
                 <div className="w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
                   <CheckCircle className="w-7 h-7 sm:w-8 sm:h-8" />
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-white">Message Delivered to Ishvar's Gmail!</h3>
+                <h3 className="text-xl sm:text-2xl font-bold text-white">Message Sent to Ishvar's Gmail!</h3>
                 <p className="text-slate-400 text-xs sm:text-sm max-w-md mx-auto">
-                  Thank you, <strong className="text-white">{formData.name}</strong>! Your inquiry has been sent directly to <strong className="text-red-400 font-mono">ishvarawchar175@gmail.com</strong>. I will reply to {formData.email} shortly.
+                  Thank you! Your inquiry has been dispatched directly to <strong className="text-red-400 font-mono">ishvarawchar175@gmail.com</strong>.
                 </p>
-                <button
-                  onClick={() => {
-                    setSubmitted(false);
-                    setFormData({ name: "", email: "", message: "" });
-                  }}
-                  className="px-6 py-3 rounded-xl text-xs font-semibold text-white bg-[#0c0914] border border-red-900/40 hover:bg-red-900/30 min-h-[44px]"
-                >
-                  Send Another Message
-                </button>
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                  <button
+                    onClick={() => {
+                      setSubmitted(false);
+                      setFormData({ name: "", email: "", message: "" });
+                    }}
+                    className="w-full sm:w-auto px-6 py-3 rounded-xl text-xs font-semibold text-white bg-[#0c0914] border border-red-900/40 hover:bg-red-900/30 min-h-[44px]"
+                  >
+                    Send Another Message
+                  </button>
+                  <a
+                    href={`mailto:ishvarawchar175@gmail.com?subject=Portfolio Inquiry&body=Hi Ishvar,`}
+                    className="w-full sm:w-auto px-6 py-3 rounded-xl text-xs font-semibold text-white bg-red-600 hover:bg-red-500 min-h-[44px] flex items-center justify-center gap-1.5"
+                  >
+                    <Mail className="w-4 h-4" /> Open Gmail Client
+                  </a>
+                </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form
+                action="https://formsubmit.co/ishvarawchar175@gmail.com"
+                method="POST"
+                onSubmit={() => {
+                  setSubmitted(true);
+                  confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
+                }}
+                className="space-y-5"
+              >
+                {/* FormSubmit Configuration Fields */}
+                <input type="hidden" name="_subject" value="New Portfolio Contact Form Message for Ishvar Awchar" />
+                <input type="hidden" name="_template" value="table" />
+                <input type="hidden" name="_captcha" value="false" />
+                <input type="hidden" name="_next" value="https://ishvar-portfolio.vercel.app/#contact" />
+
                 <div className="flex items-center justify-between">
                   <h3 className="text-lg sm:text-xl font-bold text-white">Send Direct Message to Ishvar</h3>
                   <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
-                    ● Sends to Gmail
+                    ● Direct to Gmail
                   </span>
                 </div>
 
@@ -181,6 +203,7 @@ export default function Contact() {
                   <label className="block text-xs font-mono text-slate-400 mb-1.5 uppercase">Your Name</label>
                   <input
                     type="text"
+                    name="name"
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -193,6 +216,7 @@ export default function Contact() {
                   <label className="block text-xs font-mono text-slate-400 mb-1.5 uppercase">Your Email Address</label>
                   <input
                     type="email"
+                    name="email"
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -204,6 +228,7 @@ export default function Contact() {
                 <div>
                   <label className="block text-xs font-mono text-slate-400 mb-1.5 uppercase">Message</label>
                   <textarea
+                    name="message"
                     required
                     rows={4}
                     value={formData.message}
@@ -213,13 +238,22 @@ export default function Contact() {
                   />
                 </div>
 
-                <button
-                  type="submit"
-                  disabled={isSending}
-                  className="w-full py-4 rounded-xl font-semibold text-white bg-red-600 hover:bg-red-500 shadow-lg shadow-red-600/30 flex items-center justify-center gap-2 text-sm transition-all hover:scale-[1.01] active:scale-95 disabled:opacity-50 min-h-[44px]"
-                >
-                  {isSending ? "Delivering Message..." : "Send Message to Gmail"} <Send className="w-4 h-4" />
-                </button>
+                <div className="flex flex-col sm:flex-row gap-3 pt-1">
+                  <button
+                    type="submit"
+                    className="flex-1 py-4 rounded-xl font-semibold text-white bg-red-600 hover:bg-red-500 shadow-lg shadow-red-600/30 flex items-center justify-center gap-2 text-sm transition-all hover:scale-[1.01] active:scale-95 min-h-[44px]"
+                  >
+                    Send Message to Gmail <Send className="w-4 h-4" />
+                  </button>
+                  <a
+                    href={`mailto:ishvarawchar175@gmail.com?subject=Portfolio Inquiry from ${encodeURIComponent(
+                      formData.name || "Recruiter"
+                    )}&body=${encodeURIComponent(formData.message || "Hi Ishvar,")}`}
+                    className="px-5 py-4 rounded-xl font-semibold text-slate-200 glass-card hover:text-white border border-red-900/40 flex items-center justify-center gap-1.5 text-xs min-h-[44px] active:scale-95 transition-all"
+                  >
+                    <Mail className="w-4 h-4 text-red-500" /> Open Email Client
+                  </a>
+                </div>
               </form>
             )}
           </div>
