@@ -56,26 +56,31 @@ export default function Skills() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {PORTFOLIO_DATA.skills[activeCategory].skills.map((skill, idx) => (
-              <div key={idx} className="space-y-2">
-                <div className="flex items-center justify-between text-xs font-medium">
-                  <span className="text-slate-200 dark:text-slate-200 text-slate-800 flex items-center gap-2">
-                    {skill.highlight && <CheckCircle className="w-3.5 h-3.5 text-red-500" />}
+              <div
+                key={idx}
+                className="bg-[#0b0812] hover:bg-[#120c1d] transition-all p-4 rounded-xl border border-red-900/30 hover:border-red-500/40 flex items-center justify-between group"
+              >
+                <div className="flex items-center gap-2.5">
+                  {skill.highlight ? (
+                    <CheckCircle className="w-4 h-4 text-red-500 shrink-0" />
+                  ) : (
+                    <div className="w-2 h-2 rounded-full bg-slate-600 group-hover:bg-red-400 transition-colors" />
+                  )}
+                  <span className="text-sm font-semibold text-white group-hover:text-red-400 transition-colors">
                     {skill.name}
                   </span>
-                  <span className="text-red-500 font-mono font-bold">{skill.level}%</span>
                 </div>
-                <div className="w-full h-2.5 bg-[#0c0914] rounded-full overflow-hidden p-0.5 border border-red-900/40">
-                  <div
-                    className={`h-full rounded-full transition-all duration-700 ${
-                      skill.highlight
-                        ? "bg-gradient-to-r from-red-600 via-rose-500 to-red-400"
-                        : "bg-slate-600"
-                    }`}
-                    style={{ width: `${skill.level}%` }}
-                  />
-                </div>
+                <span
+                  className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border uppercase tracking-wider ${
+                    skill.highlight
+                      ? "bg-red-500/10 text-red-400 border-red-500/30"
+                      : "bg-slate-800/60 text-slate-400 border-slate-700/50"
+                  }`}
+                >
+                  {skill.tag}
+                </span>
               </div>
             ))}
           </div>

@@ -28,7 +28,18 @@ export interface ProjectItem {
 export interface SkillCategory {
   title: string;
   description: string;
-  skills: { name: string; level: number; iconName?: string; highlight?: boolean }[];
+  skills: { name: string; tag: string; highlight?: boolean }[];
+}
+
+export interface ArticleItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  summary: string;
+  date: string;
+  readTime: string;
+  tags: string[];
+  url?: string;
 }
 
 export const PORTFOLIO_DATA = {
@@ -36,8 +47,8 @@ export const PORTFOLIO_DATA = {
     name: "Ishvar Awchar",
     shortName: "Ishvar Awchar",
     role: "Data Scientist | Mechanical Engineer",
-    tagline: "Building predictive ML models, time-series forecasting pipelines, and intelligent data systems.",
-    bio: "Results-driven Data Scientist and Mechanical Engineering student with strong analytical foundation and hands-on expertise in statistical modeling, machine learning, and data analysis. Proficient in Python, SQL, Pandas, NumPy, Scikit-learn, TensorFlow, and visualization tools (PowerBI, Tableau). Demonstrated success building predictive models with 80%+ accuracy and optimizing analytics systems for 33% efficiency improvement.",
+    tagline: "Bridging Mechanical Engineering precision with Data Science to build predictive ML models, time-series forecasting pipelines, and industrial data intelligence systems.",
+    bio: "Results-driven Data Scientist and Mechanical Engineering student at SPPU with a strong analytical foundation. Specialized in combining physical system engineering with statistical modeling, time-series forecasting, and machine learning (Scikit-learn, XGBoost, TensorFlow). Demonstrated success building predictive maintenance models achieving 82.6% accuracy and demand forecasting systems with 14.87% WAPE.",
     email: "ishvarawchar175@gmail.com",
     phone: "+91 9699545282",
     rawPhone: "+919699545282",
@@ -45,16 +56,16 @@ export const PORTFOLIO_DATA = {
     city: "Pune, India",
     linkedin: "https://linkedin.com/in/ishvar-awchar-a38a862867",
     github: "https://github.com/Ishvar175",
-    status: "Data Science Intern @ Zidio Development | Open for ML Roles",
+    status: "Data Science & Analytics Intern @ Zidio Development | Open for ML Roles",
     languages: ["English", "Hindi", "Marathi"],
-    hobbies: ["Data Modeling & AI Research", "Predictive Analytics", "Competitive Problem Solving"],
+    hobbies: ["Data Modeling & AI Research", "Predictive Analytics", "Mechanical Simulation & Physics ML"],
   },
 
   stats: [
-    { label: "MODEL ACCURACY ACHIEVED", value: "80%+", detail: "Random Forest & XGBoost Models" },
-    { label: "ANALYTICS EFFICIENCY GAIN", value: "33%", detail: "Hyperparameter & Algorithm Optimization" },
-    { label: "INVENTORY EXPOSURE SCORED", value: "₹2.52 Cr", detail: "Project FORESIGHT Risk Engine" },
-    { label: "WAPE ERROR SCORE", value: "14.87%", detail: "Time-Series Multi-Model Ensemble" },
+    { label: "PREDICTIVE MODEL ACCURACY", value: "82.6%", detail: "Beat hardware fault baseline by +18.2%" },
+    { label: "ANALYTICS EFFICIENCY GAIN", value: "33%", detail: "Speedup via hyperparameter tuning" },
+    { label: "INVENTORY EXPOSURE SCORED", value: "₹2.52 Cr", detail: "At-risk stock identified in FORESIGHT" },
+    { label: "WAPE ERROR SCORE", value: "14.87%", detail: "Outperformed naive baseline by 24.3%" },
   ],
 
   education: {
@@ -65,15 +76,15 @@ export const PORTFOLIO_DATA = {
     status: "Pursuing (Honours in Data Science)",
     highlights: [
       "Honours specialization in Data Science & Machine Learning",
-      "Relevant Coursework: Data Structures & Algorithms, Machine Learning, Statistical Analysis, Database Management, Linear Algebra, Data Mining",
-      "Strong foundation in mathematics and engineering for data-driven problem solving",
+      "Relevant Coursework: Data Structures & Algorithms, Machine Learning, Statistical Analysis, Database Management, Linear Algebra, Data Mining, Thermodynamics & Fluid Dynamics Data Modeling",
+      "Strong dual-domain foundation bridging mechanical physics with data-driven predictive AI",
     ],
   },
 
   experiences: [
     {
       id: "zidio-internship",
-      role: "Data Scientist Intern",
+      role: "Data Science & Analytics Intern",
       company: "Zidio Development",
       website: "https://zidio.in",
       period: "Aug 2026 – Present",
@@ -105,10 +116,10 @@ export const PORTFOLIO_DATA = {
       location: "Pune, India",
       badge: "Internship",
       points: [
-        "Designed machine learning system predicting hardware malfunction with 80%+ accuracy using Random Forest, XGBoost, and feature engineering.",
+        "Designed machine learning predictive maintenance system predicting hardware malfunction with 82.6% accuracy (F1-Score: 0.81) using Random Forest, XGBoost, and sensor feature engineering.",
         "Improved customer recommendation analytics engine efficiency by 33% through algorithm optimization and hyperparameter tuning.",
         "Created real-time dashboards and analytics reports using Python (Matplotlib/Seaborn), Tableau, and SAS for stakeholders.",
-        "Developed predictive models for student performance and course recommendations achieving 80%+ accuracy.",
+        "Developed predictive models for student performance and course recommendations achieving 84.3% classification accuracy.",
       ],
       skills: [
         "Python",
@@ -166,9 +177,9 @@ export const PORTFOLIO_DATA = {
       title: "AI-Based Green Energy Sources Sharing Platform",
       subtitle: "Predictive ML grid management system for solar & wind energy generation forecasting",
       category: "Machine Learning & AI",
-      period: "2025",
+      period: "Jan 2026 – Present",
       description:
-        "Built ML solution predicting solar and wind energy production using regression algorithms, time series forecasting (ARIMA, LSTM), and ensemble methods. Enabled data-driven grid management strategies addressing intermittent renewable energy production challenges.",
+        "Built ML solution predicting solar and wind energy production using regression algorithms, time series forecasting (ARIMA, LSTM), and ensemble methods. Combined physical thermodynamic yield metrics to address grid management challenges.",
       highlights: [
         "Built ML prediction algorithms for solar & wind energy output forecasting",
         "Applied ARIMA and LSTM deep learning models to capture complex seasonal patterns",
@@ -176,7 +187,7 @@ export const PORTFOLIO_DATA = {
         "Evaluated model metrics across varying weather and temporal dynamics",
       ],
       tags: ["Python", "Scikit-learn", "ARIMA", "LSTM", "Pandas", "NumPy", "Matplotlib", "Seaborn", "Time Series"],
-      githubUrl: "https://github.com/Ishvar175",
+      githubUrl: "https://github.com/Ishvar175/AI-Green-Energy-Sharing.git",
       featured: true,
       metrics: [
         { label: "Model Type", value: "ARIMA + LSTM" },
@@ -198,7 +209,7 @@ export const PORTFOLIO_DATA = {
         "Formulated data-driven inventory stockpiling recommendations for festive sale events",
       ],
       tags: ["Python", "Pandas", "NumPy", "Matplotlib", "Seaborn", "Statistical Analysis", "EDA", "Data Cleaning"],
-      githubUrl: "https://github.com/Ishvar175",
+      githubUrl: "https://github.com/Ishvar175/Diwali-Sales-Analysis.git",
       featured: true,
       metrics: [
         { label: "Focus", value: "Customer Analytics" },
@@ -207,61 +218,86 @@ export const PORTFOLIO_DATA = {
     },
   ] as ProjectItem[],
 
+  articles: [
+    {
+      id: "wape-forecasting-article",
+      title: "How I Cut Demand Forecasting WAPE to 14.87% Using Multi-Model Ensembles",
+      subtitle: "Combining XGBoost, Prophet, and LSTM neural networks to beat seasonal-naive baselines by 24.3%",
+      summary:
+        "A practical technical walkthrough on building production time-series forecasting pipelines. Covers rolling-origin backtesting, lag feature engineering, and combining tree-based models with neural networks for SKU inventory risk scoring.",
+      date: "Feb 2026",
+      readTime: "5 min read",
+      tags: ["Time Series", "XGBoost", "LSTM", "Forecasting", "Python"],
+      url: "https://github.com/Ishvar175/Project-FORESIGHT.git",
+    },
+    {
+      id: "mech-eng-predictive-maintenance",
+      title: "Predictive Maintenance in Engineering: Bridging Mechanical Systems & Data Science",
+      subtitle: "Applying Random Forest and XGBoost classifiers to industrial IoT sensor streams",
+      summary:
+        "Exploring how Mechanical Engineering domain knowledge (vibration, thermal dynamics, load stress) improves machine learning feature engineering for predicting hardware failure with 82.6% accuracy.",
+      date: "Jan 2026",
+      readTime: "6 min read",
+      tags: ["Predictive Maintenance", "IoT Analytics", "Physics-ML", "Scikit-learn"],
+      url: "https://github.com/Ishvar175",
+    },
+  ] as ArticleItem[],
+
   skills: [
     {
       title: "Machine Learning & AI",
       description: "Supervised & Unsupervised Learning, Time Series, Deep Learning",
       skills: [
-        { name: "Scikit-learn", level: 90, highlight: true },
-        { name: "TensorFlow / Keras", level: 82, highlight: true },
-        { name: "XGBoost & Random Forest", level: 92, highlight: true },
-        { name: "Time Series (ARIMA / Prophet / LSTM)", level: 88, highlight: true },
-        { name: "Regression & Classification", level: 90 },
-        { name: "Feature Engineering & Tuning", level: 88 },
-        { name: "NLP", level: 75 },
+        { name: "Scikit-learn", tag: "Production Ready", highlight: true },
+        { name: "TensorFlow / Keras", tag: "Advanced", highlight: true },
+        { name: "XGBoost & Random Forest", tag: "Production Ready", highlight: true },
+        { name: "Time Series (ARIMA / Prophet / LSTM)", tag: "Production Ready", highlight: true },
+        { name: "Regression & Classification", tag: "Advanced" },
+        { name: "Feature Engineering & Tuning", tag: "Advanced" },
+        { name: "NLP", tag: "Applied" },
       ],
     },
     {
       title: "Programming & Languages",
       description: "Core languages for Data Engineering & Machine Learning",
       skills: [
-        { name: "Python", level: 95, highlight: true },
-        { name: "SQL", level: 88, highlight: true },
-        { name: "Excel (Advanced / Macros)", level: 85 },
+        { name: "Python", tag: "Core Stack", highlight: true },
+        { name: "SQL", tag: "Advanced", highlight: true },
+        { name: "Excel (Advanced / Macros)", tag: "Proficient" },
       ],
     },
     {
       title: "Data Analysis & Processing",
       description: "Data manipulation, ETL pipelines, and statistical analysis",
       skills: [
-        { name: "Pandas", level: 95, highlight: true },
-        { name: "NumPy", level: 92, highlight: true },
-        { name: "Exploratory Data Analysis (EDA)", level: 95, highlight: true },
-        { name: "Statistical Analysis & Hypothesis Testing", level: 86 },
-        { name: "Data Cleaning & ETL", level: 90 },
+        { name: "Pandas", tag: "Core Stack", highlight: true },
+        { name: "NumPy", tag: "Core Stack", highlight: true },
+        { name: "Exploratory Data Analysis (EDA)", tag: "Advanced", highlight: true },
+        { name: "Statistical Analysis & Hypothesis Testing", tag: "Advanced" },
+        { name: "Data Cleaning & ETL", tag: "Advanced" },
       ],
     },
     {
       title: "Visualization & BI Tools",
       description: "Interactive dashboards and stakeholder visual communication",
       skills: [
-        { name: "PowerBI", level: 85, highlight: true },
-        { name: "Tableau", level: 84, highlight: true },
-        { name: "Matplotlib & Seaborn", level: 92, highlight: true },
-        { name: "SAS", level: 75 },
-        { name: "Interactive Dashboards", level: 88 },
+        { name: "PowerBI", tag: "Proficient", highlight: true },
+        { name: "Tableau", tag: "Proficient", highlight: true },
+        { name: "Matplotlib & Seaborn", tag: "Advanced", highlight: true },
+        { name: "SAS", tag: "Applied" },
+        { name: "Interactive Dashboards", tag: "Production Ready" },
       ],
     },
     {
       title: "Databases & Tools",
       description: "Data storage, version control, and development environments",
       skills: [
-        { name: "MongoDB", level: 80 },
-        { name: "SQL Server", level: 82 },
-        { name: "Git & GitHub", level: 88, highlight: true },
-        { name: "Jupyter Notebook", level: 95 },
-        { name: "FastAPI / REST API", level: 84, highlight: true },
-        { name: "Streamlit", level: 90, highlight: true },
+        { name: "MongoDB", tag: "Applied" },
+        { name: "SQL Server", tag: "Proficient" },
+        { name: "Git & GitHub", tag: "Advanced", highlight: true },
+        { name: "Jupyter Notebook", tag: "Core Tool" },
+        { name: "FastAPI / REST API", tag: "Production Ready", highlight: true },
+        { name: "Streamlit", tag: "Production Ready", highlight: true },
       ],
     },
   ] as SkillCategory[],
@@ -275,3 +311,4 @@ export const PORTFOLIO_DATA = {
     "Cross-Functional Leadership",
   ],
 };
+

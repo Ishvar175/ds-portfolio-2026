@@ -12,6 +12,8 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import ChatBot from "@/components/ChatBot";
 
+import Articles from "@/components/Articles";
+
 export default function Home() {
   const [isChatOpen, setIsChatOpen] = useState(false);
 
@@ -22,6 +24,7 @@ export default function Home() {
       <About />
       <Skills />
       <Projects />
+      <Articles />
       <Experience />
       <Education />
       <Contact />
